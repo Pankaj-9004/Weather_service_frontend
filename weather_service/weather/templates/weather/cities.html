@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'weather/css/cities.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Toolbar -->
+<section class="card" style="padding: var(--space-4); margin-bottom: var(--space-5);">
+  <div class="flex" style="justify-content: space-between; align-items: center;">
+    <h2 class="text-strong" style="margin: 0;">Cities</h2>
+    <div class="flex">
+      <!-- Search Form -->
+      <form method="get" action="{% url 'weather:cities' %}"
+        style="display: flex; align-items: center; gap: var(--space-3);">
+        <input type="text" name="search" value="{{ search_term|default:'' }}" placeholder="Search cities..."
+          style="padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: var(--radius-ui); background: var(--bg-card); outline: none;">
+        {% if search_term %}
+        <a href="{% url 'weather:cities' %}" class="btn btn--secondary">Clear</a>
+        {% endif %}
+      </form>
+
+      <!-- Label that triggers popup (replaces your existing button) -->
+      <label for="addCityToggle" class="btn btn--primary" style="cursor: pointer; margin-left: var(--space-3);">
+        + Add City
+      </label>
+    </div>
+  </div>
+
+  <!-- Filter Pills -->
+  <div class="flex" style="margin-top: var(--space-3); flex-wrap: wrap;">
+    <a href="{% url 'weather:cities' %}" class="pill {% if not search_term %}active{% endif %}">All</a>
+    <a href="{% url 'weather:cities' %}?search=in" class="pill">India</a>
+    <a href="{% url 'weather:cities' %}?search=usa" class="pill">USA</a>
+  </div>
+</section>
+
+<!-- Hidden checkbox for popup toggle (sibling to modal) -->
+<input type="checkbox" id="addCityToggle" style="display: none;">
+
+<!-- Grid of city cards -->
+<section class="grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+  {% for city in cities %}
+    <article class="card"
+      style="padding: var(--space-4); display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); align-items: center; transition: transform .18s ease, box-shadow .18s ease; position: relative;">
+      <div>
+        <div class="text-strong" style="font-size: 18px;">{{ city.name }}</div>
+        <div class="text-muted" style="font-size: 14px;">{{ city.country }}</div>
+        <!-- Coordinates for identification -->
+        <div class="city-coordinates" style="margin-top: var(--space-2);">
+          <span class="pill">Lat: {{ city.lat }}</span>
+          <span class="pill">Lon: {{ city.lon }}</span>
+        </div>
+        <div class="flex flex-wrap" style="margin-top: var(--space-3); gap: var(--space-3); flex-wrap: wrap;">
+          <a href="{% url 'weather:dashboard' %}?city_id={{ city.id }}" class="btn btn--primary btn--small">Open</a>
+        </div>
+      </div>
+    </article>
+    {% empty %}
+    <div style="grid-column: 1 / -1; text-align: center; padding: var(--space-8);">
+      <p>No cities found. {% if search_term %}Try adjusting your search.{% else %}Add some cities to get started.{% endif %}</p>
+    </div>
+  {% endfor %}
+</section>
+
+<!-- Add City Modal Popup (sibling to checkbox) -->
+<div id="addCityModal"
+  style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
+  <div
+    style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(255,255,255,0.15); backdrop-filter: blur(25px); padding: 28px; border-radius: 20px; width: 90%; max-width: 400px;">
+
+    <!-- Close button -->
+    <label for="addCityToggle"
+      style="position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer;">&times;</label>
+
+    <!-- Add City Form -->
+    <form method="post">
+      {% csrf_token %}
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; color: #2d3748; font-size: 13px; font-weight: 600; margin-bottom: 8px;">City Name
+          *</label>
+        <input type="text" name="city_name" required
+          style="width: 100%; padding: 14px 16px; border: 2px solid rgba(226,232,240,0.8); border-radius: 10px; background: rgba(255,255,255,0.9); font-size: 14px; color: #2d3748;"
+          placeholder="Enter city name">
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label style="display: block; color: #2d3748; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Country
+          *</label>
+        <input type="text" name="country" required
+          style="width: 100%; padding: 14px 16px; border: 2px solid rgba(226,232,240,0.8); border-radius: 10px; background: rgba(255,255,255,0.9); font-size: 14px; color: #2d3748;"
+          placeholder="Enter country">
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <label
+          style="display: block; color: #2d3748; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Latitude</label>
+        <input type="number" name="lat" step="any"
+          style="width: 100%; padding: 14px 16px; border: 2px solid rgba(226,232,240,0.8); border-radius: 10px; background: rgba(255,255,255,0.9); font-size: 14px; color: #2d3748;"
+          placeholder="Enter latitude">
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label
+          style="display: block; color: #2d3748; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Longitude</label>
+        <input type="number" name="lon" step="any"
+          style="width: 100%; padding: 14px 16px; border: 2px solid rgba(226,232,240,0.8); border-radius: 10px; background: rgba(255,255,255,0.9); font-size: 14px; color: #2d3748;"
+          placeholder="Enter longitude">
+      </div>
+
+      <button type="submit"
+        style="width: 100%; padding: 14px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); color: white; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;">Add
+        City</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

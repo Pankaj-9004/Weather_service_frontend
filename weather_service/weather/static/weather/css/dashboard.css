@@ -1,0 +1,679 @@
+/* =============== HERO =============== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(15,23,42,0.06);
+  background-image:
+    url("../images/hero-clouds.svg"),
+    radial-gradient(1200px 300px at -10% -20%, rgba(98,181,249,.22), transparent 60%),
+    radial-gradient(900px 220px at 110% 120%, rgba(255,138,91,.14), transparent 65%),
+    linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.90));
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size: cover, auto, auto, auto;
+  background-position: center, center, center, center;
+  backdrop-filter: saturate(120%);
+  box-shadow: 0 10px 28px rgba(17,24,39,.10);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.hero:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(17,24,39,.16);
+}
+/* floating glow */
+@keyframes float-glow {
+  0%, 100% { transform: translateY(0px); opacity: .85; }
+  50%      { transform: translateY(-3px); opacity: 1; }
+}
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 280px; height: 280px;
+  background: radial-gradient(closest-side, rgba(98,181,249,.18), transparent 70%);
+  pointer-events: none;
+  animation: float-glow 6s ease-in-out infinite;
+}
+.hero::before { left: -40px; top: -40px; transform: rotate(12deg); }
+.hero::after  { right: -60px; bottom: -60px; transform: rotate(-8deg); }
+
+/* Hero pills */
+.hero__title { letter-spacing: .2px; }
+.hero .pill {
+  background: rgba(255,255,255,.8);
+  border: 1px solid rgba(98,181,249,.28);
+  box-shadow: 0 10px 22px rgba(59,130,246,.10);
+}
+
+/* =============== METRICS DEFAULT =============== */
+.metric {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(15,23,42,.06);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.90)),
+    radial-gradient(700px 200px at -10% -10%, rgba(98,181,249,.12), transparent 60%);
+  backdrop-filter: saturate(120%);
+  box-shadow: 0 8px 22px rgba(17,24,39,.08);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.metric:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(17,24,39,.18);
+  border-color: rgba(59,130,246,.32);
+}
+.metric::after {
+  content: "";
+  position: absolute;
+  right: -30px; top: -24px;
+  width: 160px; height: 160px;
+  background: radial-gradient(closest-side, rgba(98,181,249,.14), transparent 70%);
+  pointer-events: none;
+}
+.metric__label { color: var(--gray-600); letter-spacing: .2px; }
+.metric__value { color: var(--text-strong); }
+.metric .pill {
+  background: rgba(241,245,249,.95);
+  border: 1px solid var(--border-soft);
+}
+.metric .pill.pill--accent { background: rgba(255,138,91,.1); color: #C6533B; border-color: transparent; }
+.metric .pill.pill--warning { background: rgba(255,200,87,.12); color: #8A6E1E; border-color: transparent; }
+
+/* =============== METRICS VARIANTS =============== */
+.metric--temp {
+  background-image: url("../images/metric-temp.svg"), linear-gradient(135deg, #FF9966, #FF5E62);
+}
+.metric--humidity {
+  background-image: url("../images/metric-humidity.svg"), linear-gradient(135deg, #56CCF2, #2F80ED);
+}
+.metric--wind {
+  background-image: url("../images/metric-wind.svg"), linear-gradient(135deg, #43CEA2, #185A9D);
+}
+.metric--condition {
+  background-image: url("../images/metric-condition.svg"), linear-gradient(135deg, #8E2DE2, #4A00E0);
+}
+.metric--temp,
+.metric--humidity,
+.metric--wind,
+.metric--condition {
+  background-repeat: no-repeat;
+  background-size: 120px, cover;
+  color: #fff;
+}
+.metric--wind { background-size: 140px, cover; }
+.metric--condition { background-size: 130px, cover; }
+.metric--temp .metric__label,
+.metric--humidity .metric__label,
+.metric--wind .metric__label,
+.metric--condition .metric__label {
+  color: rgba(255,255,255,.9);
+}
+
+/* =============== TABS + PANELS =============== */
+.tabs { display: inline-flex; gap: 10px; }
+.tabs__btn {
+  border-radius: 999px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  transition: transform .15s ease, box-shadow .15s ease, background .18s ease;
+}
+.tabs__btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.tabs__btn.btn--primary {
+  background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-700));
+  color: #fff; border-color: transparent;
+  box-shadow: 0 10px 22px rgba(59,130,246,.22);
+}
+.panel {
+  border: 1px solid rgba(15,23,42,.06);
+  background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.92));
+  backdrop-filter: saturate(120%);
+  box-shadow: 0 8px 22px rgba(17,24,39,.08);
+}
+.panel__header h3 { letter-spacing: .2px; }
+
+/* =============== CHART WRAPPER =============== */
+.chart > canvas, .skeleton--chart { border-radius: var(--radius-card); }
+.skeleton--chart {
+  height: 260px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.08) 37%, rgba(0,0,0,0.05) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.2s infinite;
+}
+
+/* =============== FORECAST =============== */
+.forecast {
+  border: none;
+  border-radius: var(--radius-card);
+
+  /* colourful soft wash */
+  background: linear-gradient(
+    135deg,
+    rgba(59,130,246,0.08),   /* soft blue */
+    rgba(236,72,153,0.08),   /* pink */
+    rgba(255,200,87,0.08)    /* yellow */
+  );
+
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+}
+
+.forecast__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 16px;
+}
+
+//* Base forecast card */
+.forecast__item {
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  background: #ffffff; /* neutral base */
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+.forecast__item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+}
+
+/* Colourful accents */
+.forecast__item.sunny {
+  background: linear-gradient(180deg, #fff7ed, #fde68a); /* warm yellow */
+}
+.forecast__item.rain {
+  background: linear-gradient(180deg, #dbeafe, #3b82f6); /* blue shades */
+  color: #fff;
+}
+.forecast__item.cloudy {
+  background: linear-gradient(180deg, #f3f4f6, #9ca3af); /* neutral gray */
+}
+.forecast__item.thunder {
+  background: linear-gradient(180deg, #c4b5fd, #7c3aed); /* purple tones */
+  color: #fff;
+}
+
+/* Day label */
+.forecast__day {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 6px;
+  color: #1f2937;
+  letter-spacing: 0.3px;
+}
+
+/* Icon larger and center */
+.forecast__icon {
+  font-size: 2rem;
+  margin: 8px 0;
+}
+
+/* Temps */
+.forecast__max {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111827;
+}
+.forecast__min {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* Condition‑based accents (optional) */
+.forecast__item.sunny {
+  background: linear-gradient(180deg, #fff7ed, #fde68a);
+}
+.forecast__item.rain {
+  background: linear-gradient(180deg, #dbeafe, #3b82f6);
+}
+.forecast__item.cloudy {
+  background: linear-gradient(180deg, #f3f4f6, #9ca3af);
+}
+
+/* =============== HIGHLIGHTS =============== */
+.highlights .pill {
+  background: rgba(241,245,249,.95);
+  border: 1px solid var(--border-soft);
+}
+
+/* =============== RESPONSIVE =============== */
+@media (max-width: 1200px) {
+  .metric-row { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 768px) {
+  .grid[style*="grid-template-columns: 2fr 1fr"] { grid-template-columns: 1fr !important; }
+  .hero { grid-template-columns: 1fr !important; }
+}
+
+/* =========================
+   DARK MODE – DASHBOARD CONTENT
+   ========================= */
+.theme-dark .hero,
+.theme-dark .metric,
+.theme-dark .panel,
+.theme-dark .forecast__item,
+.theme-dark .highlights {
+  background: rgba(30,41,59,.95);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+/* Fix Forecast wrapper (outer card) */
+.theme-dark .forecast {
+  background: rgba(30,41,59,.95);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+.theme-dark .forecast h3,
+.theme-dark .highlights h3 {
+  color: #f1f5f9;
+}
+
+/* Text adjustments */
+.theme-dark .hero__title,
+.theme-dark .metric__label,
+.theme-dark .forecast__day {
+  color: #e2e8f0;
+}
+.theme-dark .metric__value,
+.theme-dark .forecast__max {
+  color: #f9fafb;
+}
+.theme-dark .forecast__min {
+  color: #94a3b8;
+}
+
+/* Forecast condition accents */
+.theme-dark .forecast__item.sunny {
+  background: linear-gradient(180deg, rgba(252,211,77,.25), rgba(30,41,59,.95));
+}
+.theme-dark .forecast__item.rain {
+  background: linear-gradient(180deg, rgba(59,130,246,.25), rgba(30,41,59,.95));
+}
+.theme-dark .forecast__item.cloudy {
+  background: linear-gradient(180deg, rgba(148,163,184,.25), rgba(30,41,59,.95));
+}
+
+/* Highlight chips */
+.theme-dark .highlights__chip {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #e2e8f0;
+}
+
+/* =========================
+   DARK MODE – Pills & Buttons
+   ========================= */
+.theme-dark .pill {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #e2e8f0;
+}
+
+.theme-dark .pill--accent {
+  background: rgba(252,165,165,0.15); /* soft red glass */
+  color: #fca5a5;
+  border-color: rgba(252,165,165,0.25);
+}
+
+.theme-dark .pill--success {
+  background: rgba(34,197,94,0.15); /* green glass */
+  color: #4ade80;
+  border-color: rgba(34,197,94,0.25);
+}
+
+.theme-dark .pill--warning {
+  background: rgba(250,204,21,0.15); /* yellow glass */
+  color: #fde047;
+  border-color: rgba(250,204,21,0.25);
+}
+
+.theme-dark .pill--info {
+  background: rgba(59,130,246,0.15); /* blue glass */
+  color: #60a5fa;
+  border-color: rgba(59,130,246,0.25);
+}
+
+/* Tabs (Temperature/Humidity/Wind) use pills as buttons */
+.theme-dark .tabs__btn {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #e2e8f0;
+}
+.theme-dark .tabs__btn.btn--primary {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: #fff;
+  border: none;
+  box-shadow: 0 0 12px rgba(59,130,246,0.4);
+}
+
+/* =========================
+   HIGHLIGHTS 2.0
+   ========================= */
+
+/* Grid */
+.highlights__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 16px;
+}
+@media (max-width: 1100px) { .highlights__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px)  { .highlights__grid { grid-template-columns: 1fr; } }
+
+/* Card */
+.highlight {
+  --accent: #3b82f6; /* default accent (blue) */
+  --grad: linear-gradient(135deg, #60a5fa, #818cf8);
+  --bg-card: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.90));
+  --text-strong: #0f172a;
+  position: relative;
+  border-radius: 16px;
+  padding: 14px 14px 12px;
+  background: var(--bg-card);
+  border: 1px solid rgba(15,23,42,.06);
+  box-shadow: 0 8px 22px rgba(17,24,39,.08);
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+/* Subtle gradient border ring */
+.highlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from 180deg at 50% 50%,
+    rgba(59,130,246,.45), rgba(236,72,153,.45), rgba(255,200,87,.45), rgba(59,130,246,.45));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; /* Safari */
+  mask-composite: exclude;      /* Others */
+  opacity: .65;
+  pointer-events: none;
+}
+
+.highlight:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(17,24,39,.18);
+  border-color: rgba(59,130,246,.28);
+}
+
+/* Header (icon + label) */
+.highlight__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.highlight__icon {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--grad);
+  box-shadow: 0 10px 22px rgba(59,130,246,.22);
+  font-size: 18px;
+}
+.highlight__label {
+  font-weight: 600;
+  letter-spacing: .2px;
+  color: var(--text-strong);
+}
+
+/* Value, unit, meta */
+.highlight__value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  line-height: 1.1;
+}
+.highlight__unit {
+  font-size: .9rem;
+  font-weight: 600;
+  opacity: .7;
+  margin-left: 4px;
+}
+.highlight__meta {
+  margin-top: 6px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: .85rem;
+  color: var(--gray-600, #475569);
+}
+.delta { font-weight: 700; letter-spacing: .2px; }
+.delta--up   { color: #16a34a; }
+.delta--down { color: #dc2626; }
+
+/* Gauge variant */
+.highlight--gauge { padding: 14px; }
+.highlight--gauge .highlight__body {
+  display: flex; align-items: center; gap: 14px;
+}
+.highlight__gauge {
+  --pct: 72;               /* set via inline style or JS */
+  --track: rgba(148,163,184,.2);
+  width: 74px; height: 74px;
+  border-radius: 50%;
+  background:
+    conic-gradient(var(--accent) calc(var(--pct) * 1%), var(--track) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent 62%, #000 63%);
+  mask: radial-gradient(farthest-side, transparent 62%, #000 63%);
+  position: relative;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.04);
+}
+.highlight__gauge-value {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-weight: 800; font-size: .95rem;
+  color: var(--text-strong);
+}
+
+/* Sparkline variant */
+.highlight--spark .highlight__sparkline {
+  width: 100%; height: 38px; margin-top: 6px;
+}
+.highlight--spark .highlight__sparkline path {
+  fill: url(#sparkGrad);
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.08));
+}
+
+/* Accent presets */
+.highlight--warm { --accent: #f97316; --grad: linear-gradient(135deg, #fb923c, #f59e0b); }
+.highlight--cool { --accent: #06b6d4; --grad: linear-gradient(135deg, #22d3ee, #3b82f6); }
+.highlight--violet { --accent: #8b5cf6; --grad: linear-gradient(135deg, #a78bfa, #6366f1); }
+.highlight--rose { --accent: #f43f5e; --grad: linear-gradient(135deg, #fb7185, #f43f5e); }
+
+/* Dark mode */
+.theme-dark .highlight {
+  --bg-card: rgba(30,41,59,.92);
+  --text-strong: #f1f5f9;
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 8px 20px rgba(0,0,0,.6);
+}
+.theme-dark .highlight::before {
+  opacity: .4;
+}
+.theme-dark .highlight__meta { color: #94a3b8; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .highlight { transition: none !important; transform: none !important; }
+}
+
+/* 1) Fix label text getting cut in highlight headers */
+.highlight__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.highlight__label {
+  flex: 1 1 auto;      /* let the label take remaining space */
+  min-width: 0;        /* allow shrink in flex row (prevents clipping) */
+  white-space: normal; /* allow wrapping */
+  line-height: 1.2;
+  overflow-wrap: anywhere; /* break long words if needed */
+}
+
+/* 2) Make the outer Highlights panel not pure white (soft glass wash) */
+.highlights {
+  border: 1px solid rgba(15,23,42,.06);
+  background: linear-gradient(
+    135deg,
+    rgba(59,130,246,0.08),
+    rgba(236,72,153,0.08),
+    rgba(255,200,87,0.08)
+  );
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  box-shadow: 0 10px 24px rgba(17,24,39,.10);
+}
+
+/* Optional: tone down the inner highlight cards' whiteness using an accent wash */
+.highlight {
+  /* keeps your gradient border; adds faint accent tint in the background */
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.90)),
+    radial-gradient(220px 160px at -10% -10%, rgba(var(--accent-rgb,59,130,246), .10), transparent 60%);
+}
+
+/* Provide RGB values for each accent so the tint above works */
+.highlight--warm   { --accent: #f97316; --accent-rgb: 249,115,22; }
+.highlight--cool   { --accent: #06b6d4; --accent-rgb: 6,182,212; }
+.highlight--violet { --accent: #8b5cf6; --accent-rgb: 139,92,246; }
+.highlight--rose   { --accent: #f43f5e; --accent-rgb: 244,63,94; }
+
+/* 3 Prevent stretched logos/icons */
+.highlight__icon {
+  width: 36px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  line-height: 1;      /* avoid emoji/text stretching */
+  font-size: 18px;
+}
+.highlight__icon img,
+.highlight__icon svg {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Slightly larger right padding so long labels don’t feel cramped */
+.highlight { padding-right: 16px; }
+
+/* Dark mode for the new outer panel + washed cards */
+.theme-dark .highlights {
+  background: linear-gradient(
+    135deg,
+    rgba(59,130,246,0.10),
+    rgba(236,72,153,0.10),
+    rgba(255,200,87,0.10)
+  );
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+.theme-dark .highlight {
+  background:
+    linear-gradient(180deg, rgba(30,41,59,.92), rgba(30,41,59,.90)),
+    radial-gradient(220px 160px at -10% -10%, rgba(var(--accent-rgb,59,130,246), .18), transparent 60%);
+}
+
+/* =============== DARK THEME CARDS (only when dark mode is active) =============== */
+
+.theme-dark .highlights.card {
+  background: linear-gradient(180deg, rgba(15,23,42,.95), rgba(15,23,42,.88));
+  border: 1px solid rgba(39,52,73,.6);
+  box-shadow: 0 16px 36px rgba(0,0,0,.45);
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-dark .highlights.card::before {
+  content: "";
+  position: absolute;
+  right: -40px; top: -40px;
+  width: 280px; height: 280px;
+  background: radial-gradient(closest-side, rgba(98,181,249,.12), transparent 70%);
+  pointer-events: none;
+  transform: rotate(8deg);
+}
+
+/* Highlights content styling for dark theme */
+.theme-dark .highlights .text-strong { color: #f1f5f9; }
+.theme-dark .highlights .text-muted { color: #94a3b8; }
+.theme-dark .highlights .highlight__label { color: #cbd5e1; }
+.theme-dark .highlights .highlight__value { color: #f1f5f9; }
+.theme-dark .highlights .highlight__unit { color: #94a3b8; }
+.theme-dark .highlights .highlight__meta { color: #64748b; }
+.theme-dark .highlights .panel__header h3 { color: #f1f5f9; }
+.theme-dark .highlights .panel__header .pill { 
+  background: rgba(39,52,73,.8);
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+/* Gauge styling for dark theme */
+.theme-dark .highlights .highlight__gauge {
+  background: rgba(39,52,73,.6);
+  border: 1px solid #334155;
+}
+.theme-dark .highlights .highlight__gauge-value { color: #f1f5f9; }
+
+/* Sparkline for dark theme */
+.theme-dark .highlights .highlight__sparkline path {
+  fill: url(#darkSparkGrad);
+}
+
+/* Recent Cities Card - Dark Theme */
+.theme-dark .recent-cities.card {
+  background: linear-gradient(180deg, rgba(15,23,42,.95), rgba(15,23,42,.88));
+  border: 1px solid rgba(39,52,73,.6);
+  box-shadow: 0 16px 36px rgba(0,0,0,.45);
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-dark .recent-cities.card::before {
+  content: "";
+  position: absolute;
+  left: -30px; top: -30px;
+  width: 240px; height: 240px;
+  background: radial-gradient(closest-side, rgba(108,99,255,.14), transparent 70%);
+  pointer-events: none;
+  transform: rotate(-12deg);
+}
+
+/* Recent cities content styling for dark theme */
+.theme-dark .recent-cities .text-strong { color: #f1f5f9; }
+.theme-dark .recent-cities h3 { color: #f1f5f9; }
+.theme-dark .recent-cities .city-tile {
+  background: rgba(30,41,59,.8);
+  border: 1px solid rgba(51,65,85,.6);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.theme-dark .recent-cities .city-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.35);
+  border-color: rgba(59,130,246,.3);
+}
+
+/* City tile text colors for dark theme */
+.theme-dark .recent-cities .city-tile__name { color: #f1f5f9; }
+.theme-dark .recent-cities .city-tile__temp { color: #f1f5f9; }
+.theme-dark .recent-cities .city-tile__meta { color: #94a3b8; }
+.theme-dark .recent-cities .city-tile__pin { 
+  background: rgba(39,52,73,.8);
+  border-color: #334155;
+  color: #fbbf24;
+}
+
+/* Sparkline gradients for dark theme */
+.theme-dark .recent-cities .city-tile__spark path {
+  fill: url(#darkCitySparkGrad);
+}

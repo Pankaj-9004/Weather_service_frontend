@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+</head>
+<body>
+  <p>Redirecting securely to password update page...</p>
+
+  <script>
+    // Extract fragment (#...) and redirect with query parameters
+    const hash = window.location.hash.substring(1);
+    if (hash) {
+      window.location.href = `/update-password/?${hash}`;
+    } else {
+      window.location.href = `/reset-password/`;
+    }
+  </script>
+</body>
+</html>

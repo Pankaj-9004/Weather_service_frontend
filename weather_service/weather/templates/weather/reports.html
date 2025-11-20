@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'weather/css/reports.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="reports-hero">
+    <h2>Weather Reports & Analytics</h2>
+    <p>Generate detailed weather reports for your selected cities</p>
+</section>
+
+<!-- Reports Controls -->
+<section class="reports-controls">
+    <form method="post" action="{% url 'weather:reports' %}">
+        {% csrf_token %}
+
+        <div class="control-row">
+            <label class="control-label">Select City:</label>
+            <select class="control-input" name="city_id" required>
+                <option value="">Choose a city...</option>
+                {% for city in cities %}
+                    <option value="{{ city.id }}" {% if city.id == selected_city_id %}selected{% endif %}>{{ city.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="control-row">
+            <label class="control-label">Report Period:</label>
+            <select class="control-input" name="period">
+                <option value="7" {% if period == '7' %}selected{% endif %}>Last 7 Days</option>
+            </select>
+            <button type="submit" class="btn-generate">Generate Report</button>
+        </div>
+    </form>
+</section>
+
+<!-- Error Message -->
+{% if error %}
+<div class="error-message">
+    {{ error }}
+</div>
+{% endif %}
+
+<!-- Report Data -->
+{% if report_data %}
+<section class="report-data">
+    <div class="report-header">
+        <h3 class="report-title">Weather Report Summary</h3>
+        <div class="report-meta">
+            Generated on {{ report_generated_at|default:"Today" }}
+        </div>
+    </div>
+
+    <div class="metrics-grid">
+        <!-- Average Temperature -->
+        <div class="metric-card metric-temp">
+            <div class="metric-icon">🌡️</div>
+            <div class="metric-value">{{ report_data.avg_temp|default:"--" }}°C</div>
+            <div class="metric-label">Average Temperature</div>
+        </div>
+
+        <!-- Maximum Temperature Card -->
+        <div class="metric-card metric-temp">
+        <div class="metric-icon">🔥</div>
+        <div class="metric-value">{{ report_data.max_temp|default:"--" }}°C</div>
+        <div class="metric-label">Maximum Temperature</div>
+        </div>
+
+        <!-- Minimum Temperature Card -->
+        <div class="metric-card metric-temp">
+        <div class="metric-icon">❄️</div>
+        <div class="metric-value">{{ report_data.min_temp|default:"--" }}°C</div>
+        <div class="metric-label">Minimum Temperature</div>
+        </div>
+
+        <!-- Average Humidity -->
+        <div class="metric-card metric-humidity">
+            <div class="metric-icon">💧</div>
+            <div class="metric-value">{{ report_data.avg_humidity|default:"--" }}%</div>
+            <div class="metric-label">Average Humidity</div>
+        </div>
+
+        <!-- Data Points -->
+        <div class="metric-card metric-data">
+            <div class="metric-icon">📈</div>
+            <div class="metric-value">{{ report_data.data_points|default:"0" }}</div>
+            <div class="metric-label">Data Points</div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    {% if daily_chart_b64 or trend_chart_b64 %}
+        <section class="charts-section">
+            <h3>Weather Visualizations</h3>
+            
+            {% if daily_chart_b64 %}
+                <div class="chart-container">
+                    <h4>Daily Average Temperature</h4>
+                    <img src="data:image/png;base64,{{ daily_chart_b64 }}" alt="Daily Average Temperature Chart" class="chart-image">
+                </div>
+            {% endif %}
+            
+            {% if trend_chart_b64 %}
+                <div class="chart-container">
+                    <h4>Temperature Trend</h4>
+                    <img src="data:image/png;base64,{{ trend_chart_b64 }}" alt="Temperature Trend Chart" class="chart-image">
+                </div>
+            {% endif %}
+        </section>
+    {% endif %}
+
+</section>
+
+<!-- Action Buttons -->
+<section class="report-actions">
+    <a href="{% url 'weather:download_report' %}?city_id={{ selected_city_id }}&period={{ period }}"
+        class="btn-download">
+        📄 Download PDF Report
+    </a>
+</section>
+
+{% endif %}
+
+{% endblock %}

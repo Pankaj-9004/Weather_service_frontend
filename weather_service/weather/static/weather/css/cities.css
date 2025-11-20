@@ -1,0 +1,513 @@
+/* =============== CITIES PAGE - ENHANCED DESIGN =============== */
+
+/* CSS Variables for consistent theming */
+:root {
+  --cities-primary: #667eea;
+  --cities-secondary: #764ba2;
+  --cities-accent: #f093fb;
+  --cities-surface: rgba(255,255,255,0.95);
+  --cities-border: rgba(15,23,42,0.08);
+  --cities-shadow: rgba(17,24,39,0.12);
+  --cities-text: #1a202c;
+  --cities-text-muted: #4a5568;
+  --cities-hover: rgba(102,126,234,0.15);
+}
+
+/* =============== HERO/TOOLBAR SECTION =============== */
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--cities-border);
+  background: 
+    linear-gradient(180deg, var(--cities-surface), rgba(255,255,255,0.88)),
+    radial-gradient(800px 250px at -20% -30%, rgba(102,126,234,0.12), transparent 60%),
+    radial-gradient(600px 180px at 120% 130%, rgba(118,75,162,0.08), transparent 60%);
+  backdrop-filter: saturate(120%) blur(8px);
+  box-shadow: 0 10px 28px var(--cities-shadow);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(17,24,39,0.16);
+  border-color: rgba(102,126,234,0.25);
+}
+
+/* Floating glow animation */
+@keyframes float-glow-cities {
+  0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+  50%      { transform: translateY(-3px) rotate(2deg); opacity: 1; }
+}
+
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  width: 280px; height: 280px;
+  background: radial-gradient(closest-side, rgba(102,126,234,0.15), transparent 70%);
+  pointer-events: none;
+  animation: float-glow-cities 8s ease-in-out infinite;
+}
+
+.card::before { 
+  left: -40px; 
+  top: -40px; 
+  transform: rotate(12deg); 
+}
+.card::after { 
+  right: -60px; 
+  bottom: -60px; 
+  transform: rotate(-8deg); 
+}
+
+/* Enhanced toolbar styling */
+.card input[type="text"] {
+  background: rgba(255,255,255,0.9);
+  border: 2px solid rgba(102,126,234,0.2);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.card input[type="text"]:focus {
+  outline: none;
+  border-color: var(--cities-primary);
+  background: white;
+  box-shadow: 0 0 0 4px var(--cities-hover);
+  transform: translateY(-2px);
+}
+
+/* =============== ENHANCED CITY CARDS =============== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.grid .card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--cities-border);
+  background: 
+    linear-gradient(180deg, var(--cities-surface), rgba(255,255,255,0.88)),
+    radial-gradient(400px 200px at -10% -10%, rgba(102,126,234,0.08), transparent 60%);
+  backdrop-filter: saturate(120%) blur(6px);
+  box-shadow: 0 8px 24px var(--cities-shadow);
+  transition: all 0.3s ease;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.grid .card::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--cities-primary), var(--cities-secondary));
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.grid .card::before {
+  content: "";
+  position: absolute;
+  right: -30px; top: -30px;
+  width: 200px; height: 200px;
+  background: radial-gradient(closest-side, rgba(102,126,234,0.12), transparent 70%);
+  pointer-events: none;
+  transform: rotate(10deg);
+  transition: transform 0.3s ease;
+}
+
+.grid .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(17,24,39,0.16);
+  border-color: rgba(102,126,234,0.25);
+}
+
+.grid .card:hover::before {
+  transform: rotate(8deg) scale(1.1);
+}
+
+.grid .card:hover::after {
+  opacity: 1;
+}
+
+/* Enhanced typography */
+.grid .card .text-strong {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--cities-text);
+  letter-spacing: -0.2px;
+  line-height: 1.2;
+}
+
+.grid .card .text-muted {
+  font-size: 14px;
+  color: var(--cities-text-muted);
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+/* Enhanced pills */
+.grid .card .pill {
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(102,126,234,0.2);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cities-text);
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+}
+
+.grid .card .pill:hover {
+  background: rgba(102,126,234,0.1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102,126,234,0.15);
+}
+
+/* =============== ENHANCED BUTTONS =============== */
+.grid .card .btn {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.grid .card .btn::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.grid .card .btn:hover::before {
+  left: 100%;
+}
+
+/* Primary buttons */
+.grid .card .btn--primary {
+  background: linear-gradient(135deg, var(--cities-primary), var(--cities-secondary));
+  color: white;
+  box-shadow: 0 8px 18px rgba(102,126,234,0.25);
+}
+
+.grid .card .btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(102,126,234,0.35);
+}
+
+/* Secondary buttons */
+.grid .card .btn--secondary {
+  background: rgba(255,255,255,0.9);
+  color: var(--cities-text);
+  border: 1px solid rgba(102,126,234,0.2);
+  backdrop-filter: blur(4px);
+}
+
+.grid .card .btn--secondary:hover {
+  background: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(17,24,39,0.12);
+}
+
+/* Favorite button */
+.grid .card .btn[title="Favorite"] {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(102,126,234,0.2);
+  display: grid; 
+  place-items: center;
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+}
+
+.grid .card .btn[title="Favorite"]:hover {
+  transform: translateY(-2px) scale(1.1);
+  background: linear-gradient(135deg, #ffd89b, #19547b);
+  box-shadow: 0 8px 16px rgba(255,183,77,0.3);
+}
+
+/* =============== SEARCH AND FILTER PILLS =============== */
+.card .flex {
+  position: relative;
+  z-index: 2;
+}
+
+.card .flex .btn--primary {
+  background: linear-gradient(135deg, var(--cities-primary), var(--cities-secondary));
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 8px 18px rgba(102,126,234,0.25);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card .flex .btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(102,126,234,0.35);
+}
+
+/* Filter pills */
+.card .pill {
+  background: rgba(255,255,255,0.8);
+  border: 1px solid rgba(102,126,234,0.2);
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cities-text);
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.card .pill:hover {
+  background: rgba(102,126,234,0.1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102,126,234,0.15);
+}
+
+.card .pill.active {
+  background: linear-gradient(135deg, var(--cities-primary), var(--cities-secondary));
+  color: white;
+  box-shadow: 0 4px 12px rgba(102,126,234,0.25);
+}
+
+/* =============== MODAL ENHANCEMENTS =============== */
+#addCityModal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+#addCityToggle:checked ~ #addCityModal {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#addCityModal > div {
+  background: 
+    linear-gradient(180deg, var(--cities-surface), rgba(255,255,255,0.88)),
+    radial-gradient(400px 200px at 50% -20%, rgba(102,126,234,0.12), transparent 60%);
+  border: 1px solid var(--cities-border);
+  border-radius: 20px;
+  padding: 32px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 25px 50px var(--cities-shadow);
+  backdrop-filter: saturate(120%) blur(12px);
+  position: relative;
+  overflow: hidden;
+  transform: scale(0.9) translateY(20px);
+  transition: all 0.3s ease;
+}
+
+#addCityToggle:checked ~ #addCityModal > div {
+  transform: scale(1) translateY(0);
+}
+
+/* Add City Popup Toggle Logic */
+#addCityToggle:checked ~ #addCityModal {
+  display: block !important;
+  opacity: 1 !important;
+}
+
+/* Modal base styling */
+#addCityModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+#addCityToggle:checked ~ #addCityModal {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Hide modal when checkbox is unchecked */
+#addCityToggle:not(:checked) ~ #addCityModal {
+  display: none;
+}
+
+/* Form focus effects */
+#addCityModal input:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Button hover effects */
+#addCityModal button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Responsive modal */
+@media (max-width: 480px) {
+  #addCityModal > div {
+    width: 95% !important;
+    padding: 20px !important;
+  }
+}
+
+/* =============== DARK MODE SUPPORT =============== */
+.theme-dark .card {
+  background: 
+    linear-gradient(180deg, rgba(30,41,59,0.95), rgba(30,41,59,0.88)),
+    radial-gradient(800px 250px at -20% -30%, rgba(102,126,234,0.08), transparent 60%);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.45);
+}
+
+.theme-dark .grid .card {
+  background: 
+    linear-gradient(180deg, rgba(30,41,59,0.92), rgba(30,41,59,0.88)),
+    radial-gradient(400px 200px at -10% -10%, rgba(102,126,234,0.06), transparent 60%);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.45);
+}
+
+.theme-dark .grid .card .text-strong,
+.theme-dark .grid .card .text-muted {
+  color: #f1f5f9;
+}
+
+.theme-dark .grid .card .pill {
+  background: rgba(30,41,59,0.8);
+  border: 1px solid rgba(102,126,234,0.2);
+  color: #e2e8f0;
+}
+
+.theme-dark .grid .card .btn--primary {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+
+.theme-dark .grid .card .btn--secondary,
+.theme-dark .grid .card .btn[title="Favorite"] {
+  background: rgba(30,41,59,0.8);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #e2e8f0;
+}
+
+/* Dark mode modal */
+.theme-dark #addCityModal > div {
+  background: 
+    linear-gradient(180deg, rgba(30,41,59,0.95), rgba(30,41,59,0.88)),
+    radial-gradient(400px 200px at 50% -20%, rgba(102,126,234,0.08), transparent 60%);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.theme-dark #addCityModal h3,
+.theme-dark #addCityModal input {
+  color: #f1f5f9;
+}
+
+.theme-dark #addCityModal input {
+  background: rgba(30,41,59,0.8);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.theme-dark #addCityModal input:focus {
+  background: rgba(51,65,85,0.9);
+  border-color: #4f46e5;
+}
+
+/* =============== RESPONSIVE ENHANCEMENTS =============== */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .grid .card {
+    padding: 16px;
+  }
+  
+  #addCityModal > div {
+    width: 95%;
+    padding: 24px;
+    margin: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 16px;
+  }
+  
+  .grid .card {
+    padding: 14px;
+  }
+  
+  .grid .card .text-strong {
+    font-size: 16px;
+  }
+}
+
+/* =============== LOADING AND EMPTY STATES =============== */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 24px;
+  background: 
+    linear-gradient(180deg, var(--cities-surface), rgba(255,255,255,0.88));
+  border: 1px solid var(--cities-border);
+  border-radius: 16px;
+  backdrop-filter: saturate(120%) blur(6px);
+}
+
+.empty-state p {
+  color: var(--cities-text-muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* =============== PERFORMANCE OPTIMIZATIONS =============== */
+.grid .card *,
+#addCityModal * {
+  will-change: transform;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .grid .card,
+  #addCityModal > div,
+  .card::before,
+  .card::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

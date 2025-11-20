@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign Up - Weather Dashboard</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Authentication CSS -->
+  <link rel="stylesheet" href="{% static 'authentication/css/signup.css' %}">
+</head>
+
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="weather-icon">🌤️</div>
+
+      <h1 class="auth-title">Join Weather Dashboard</h1>
+      <p class="auth-subtitle">Create your account to get started</p>
+
+      <form method="post">
+        {% csrf_token %}
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" name="first_name" placeholder="Enter first name" 
+              autocomplete="given-name" value="{{ first_name }}">
+            
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" name="last_name" placeholder="Enter last name" 
+              autocomplete="family-name" value="{{ last_name }}">
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" name="email" placeholder="Enter your email" 
+            autocomplete="email" value="{{ email }}">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" name="password" placeholder="Create password" 
+              autocomplete="new-password" id="password1">
+            <button type="button" class="password-toggle" onclick="togglePassword('password1', 'passwordToggleIcon1')"
+              aria-label="Toggle password visibility">
+              <span id="passwordToggleIcon1">👁️</span>
+            </button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" class="form-input" name="confirm_password" placeholder="Confirm password" 
+              autocomplete="new-password" id="password2">
+            <button type="button" class="password-toggle" onclick="togglePassword('password2', 'passwordToggleIcon2')"
+              aria-label="Toggle password visibility">
+              <span id="passwordToggleIcon2">👁️</span>
+            </button>
+          </div>
+        </div>
+
+         <!-- Display Django messages -->
+        {% if messages %}
+          <div class="messages">
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <button type="submit" class="auth-button">
+          Create Account
+        </button>
+      </form>
+
+      <div class="auth-links">
+        <a href="{% url 'authentication:signin' %}" class="auth-link">
+          <strong>Already have an account? Sign in</strong>
+        </a>
+      </div>
+
+      <div class="auth-footer">
+        <strong><p>Weather Service • Powered by Django</p></strong>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword(passwordId, iconId) {
+      const passwordInput = document.getElementById(passwordId);
+      const toggleIcon = document.getElementById(iconId);
+
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.textContent = '👁️‍🗨️'; // Eye with line through it
+      } else {
+        passwordInput.type = 'password';
+        toggleIcon.textContent = '👁️'; // Normal eye
+      }
+    }
+  </script>
+</body>
+
+</html>

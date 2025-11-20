@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title|default:"Weather Service" }}</title>
+
+  <!-- Core CSS -->
+  <link rel="stylesheet" href="{% static 'weather/css/variables.css' %}">
+  <link rel="stylesheet" href="{% static 'weather/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'weather/css/components.css' %}">
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__brand-logo">
+          <img src="{% static 'weather/images/logo-sun.svg' %}" alt="Weather Service Logo" class="sidebar__brand-icon">
+        </div>
+        <div class="sidebar__brand-name">Weather Service</div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a class="sidebar__link {% if request.path == '/dashboard/' %}sidebar__link--active{% endif %}" href="{% url 'weather:dashboard' %}">🏠 Dashboard</a>
+        <a class="sidebar__link {% if request.path == '/dashboard/cities/' %}sidebar__link--active{% endif %}" href="{% url 'weather:cities' %}">🏙️ Cities</a>
+        <a class="sidebar__link {% if request.path == '/dashboard/reports/' %}sidebar__link--active{% endif %}" href="{% url 'weather:reports' %}">📈 Reports</a>
+        <a class="sidebar__link {% if request.path == '/dashboard/profile/' %}sidebar__link--active{% endif %}" href="{% url 'weather:profile' %}">👤 Profile</a>
+      </nav>
+
+      <div style="margin-top: auto;"></div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar__left">
+          <div class="topbar__breadcrumb">{{ page_title|default:"Dashboard" }}</div>
+
+          <!-- Theme Toggle -->
+          <div class="theme-toggle" id="themeToggle">
+            <div class="toggle-btn"></div>
+          </div>
+        </div>
+        <div class="topbar__right">
+          <!-- Profile Section -->
+          <div class="topbar__profile">
+            <div class="profile-trigger" onclick="toggleProfileDropdown()">
+              <img src="{% static 'weather/images/default-avatar.svg' %}" alt="Profile" class="profile-avatar">
+              <div class="profile-info">
+                <div class="profile-name">{{ user_name }}</div>
+                <div class="profile-email">{{ user_email }}</div>
+              </div>
+              <div class="profile-arrow">▼</div>
+            </div>
+            
+            <!-- Dropdown Menu -->
+            <div id="profileDropdown" class="profile-dropdown">
+              <form method="post" action="{% url 'authentication:signout' %}">
+                {% csrf_token %}
+                <button type="submit" class="dropdown-item signout-btn">
+                  Sign Out
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="content">
+        <div class="container">
+          {% block content %}{% endblock %}
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container">
+          © <script>document.write(new Date().getFullYear())</script> Weather Service • Crafted with care
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="{% static 'weather/js/app.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

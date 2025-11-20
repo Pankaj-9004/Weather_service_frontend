@@ -1,0 +1,74 @@
+:root {
+  /* Brand */
+  --color-primary-100: #E6F2FF;
+  --color-primary-200: #CFE7FF;
+  --color-primary-300: #A7D4FF;
+  --color-primary-400: #7DC0FF;
+  --color-primary-500: #62B5F9; /* start gradient */
+  --color-primary-600: #4DA0F0;
+  --color-primary-700: #3B82F6; /* end gradient */
+  --color-accent:       #FF8A5B;
+  --color-success:      #3ECF8E;
+  --color-warning:      #FFC857;
+  --color-info:         #6C63FF;
+
+  /* Neutrals */
+  --gray-900: #0F172A;
+  --gray-800: #1F2937;
+  --gray-700: #334155;
+  --gray-600: #475569;
+  --gray-500: #64748B;
+  --gray-400: #94A3B8;
+  --gray-300: #CBD5E1;
+  --gray-200: #E2E8F0;
+  --gray-100: #F1F5F9;
+  --gray-50:  #F8FAFC;
+
+  /* Surfaces and text */
+  --bg-body:      #F7FAFF;
+  --bg-card:      #FFFFFF;
+  --bg-elevated:  #FFFFFF;
+  --text-strong:  var(--gray-900);
+  --text-normal:  var(--gray-700);
+  --text-muted:   var(--gray-500);
+  --border-soft:  var(--gray-200);
+
+  /* Radii + spacing */
+  --radius-card: 16px;
+  --radius-ui:   12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.06);
+  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08);
+  --shadow-lg: 0 16px 40px rgba(17, 24, 39, 0.10);
+
+  /* Chart colors */
+  --chart-temp:    #3B82F6;
+  --chart-humidity:#22C55E;
+  --chart-wind:    #F59E0B;
+}
+
+/* Dark mode overrides */
+.theme-dark {
+  --bg-body:      #0B1220;
+  --bg-card:      #0F172A;
+  --bg-elevated:  #111827;
+  --text-strong:  #E5E7EB;
+  --text-normal:  #CBD5E1;
+  --text-muted:   #94A3B8;
+  --border-soft:  #273449;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.45);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,0.5);
+
+  --chart-temp:    #60A5FA;
+  --chart-humidity:#34D399;
+  --chart-wind:    #FBBF24;
+}

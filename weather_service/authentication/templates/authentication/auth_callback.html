@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Authenticating...</title>
+</head>
+<body>
+    <p>Authenticating, please wait...</p>
+    <script>
+        // Extract tokens from URL hash
+        const hash = window.location.hash.substring(1);
+        const params = new URLSearchParams(hash);
+        
+        const access_token = params.get('access_token');
+        const refresh_token = params.get('refresh_token');
+        
+        if (access_token && refresh_token) {
+            // Store tokens (localStorage, sessionStorage, or send to Django backend)
+            localStorage.setItem('access_token', access_token);
+            localStorage.setItem('refresh_token', refresh_token);
+            
+            // Redirect to your dashboard or home page
+            window.location.href = '/dashboard';
+        } else {
+            // Handle error
+            const error = params.get('error_description') || 'Authentication failed';
+            alert(error);
+            window.location.href = '/login';
+        }
+    </script>
+</body>
+</html>

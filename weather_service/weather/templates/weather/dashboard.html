@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'weather/css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero card mb-4" style="padding: var(--space-5); display: grid; grid-template-columns: 1fr auto; gap: var(--space-5); align-items: center;">
+  <div>
+    <h2 class="hero__title text-strong" style="margin: 0 0 var(--space-2) 0;">Today in {{ city_label }}</h2>
+  </div>
+  <div class="flex" style="gap: var(--space-4); align-items: center;">
+    <div class="hero__icon" style="font-size: 32px;">🌤️</div>
+    <div class="hero__temp text-strong" style="font-size: 40px; font-weight: 800;">
+      {{ latest.0.temp|default:"--"|floatformat:1 }}°C
+    </div>
+  </div>
+</section>
+
+{% if error %}
+  <div class="pill pill--warning" style="margin-bottom: var(--space-4);">
+    {{ error }}
+  </div>
+{% endif %}
+
+<!-- Metrics -->
+<section class="metric-row grid" style="grid-template-columns: repeat(4, 1fr);">
+  <!-- Avg Temperature -->
+  <article class="metric card metric--temp" style="padding: var(--space-4);">
+    <div class="flex" style="justify-content: space-between;">
+      <div class="metric__label text-muted">Avg Temperature</div>
+      <div class="metric__icon">🌡️</div>
+    </div>
+    <div class="metric__value text-strong" style="font-size: 28px; margin-top: var(--space-2);">
+      {{ summary.avg_temp|default:"--"|floatformat:1 }}°C
+    </div>
+    <div class="flex" style="margin-top: var(--space-3);">
+      <span class="metric__chip pill pill--accent"><strong>Min {{ summary.min_temp|default:"--"|floatformat:1 }}°C</strong></span>
+      <span class="metric__chip pill pill--warning"><strong>Max {{ summary.max_temp|default:"--"|floatformat:1 }}°C</strong></span>
+    </div>
+  </article>
+
+  <!-- Avg Humidity -->
+  <article class="metric card metric--humidity" style="padding: var(--space-4);">
+    <div class="flex" style="justify-content: space-between;">
+      <div class="metric__label text-muted">Avg Humidity</div>
+      <div class="metric__icon">💧</div>
+    </div>
+    <div class="metric__value text-strong" style="font-size: 28px; margin-top: var(--space-2);">
+      {{ summary.avg_humidity|default:"--"|floatformat:1 }}%
+    </div>
+    <div class="skeleton skeleton--line" style="width: 60%; margin-top: var(--space-3);"></div>
+  </article>
+
+  <!-- Wind Speed (latest) -->
+  <article class="metric card metric--wind" style="padding: var(--space-4);">
+    <div class="flex" style="justify-content: space-between;">
+      <div class="metric__label text-muted">Wind Speed</div>
+      <div class="metric__icon">🌬️</div>
+    </div>
+    <div class="metric__value text-strong" style="font-size: 28px; margin-top: var(--space-2);">
+      {{ latest.0.wind_speed|default:"--"|floatformat:1 }} km/h
+    </div>
+    <div class="skeleton skeleton--line" style="width: 50%; margin-top: var(--space-3);"></div>
+  </article>
+
+  <!-- Condition (latest) -->
+  <article class="metric card metric--condition" style="padding: var(--space-4);">
+    <div class="flex" style="justify-content: space-between;">
+      <div class="metric__label text-muted">Condition</div>
+      <div class="metric__icon">☁️</div>
+    </div>
+    <div class="metric__value text-strong" style="font-size: 20px; margin-top: var(--space-2);">
+      {{ latest.0.description|default:"--" }}
+    </div>
+    <div class="skeleton skeleton--line" style="width: 70%; margin-top: var(--space-3);"></div>
+  </article>
+</section>
+
+<!-- Main grid: Trends + Forecast/Highlights -->
+<section class="grid mt-4" style="grid-template-columns: 2fr 1fr;">
+  <!-- Trends Panel -->
+  <article class="panel panel--trends card" style="padding: var(--space-4);">
+    <div class="panel__header flex" style="justify-content: space-between;">
+      <h3 class="text-strong" style="margin: 0;">Trends</h3>
+      <div class="tabs">
+        <button class="tabs__btn btn btn--primary">Temperature</button>
+        <button class="tabs__btn btn">Humidity</button>
+        <button class="tabs__btn btn">Wind</button>
+      </div>
+    </div>
+    <div class="chart mt-4">
+      <div class="skeleton skeleton--chart"></div>
+    </div>
+  </article>
+
+  <!-- Right column -->
+  <div class="grid" style="grid-template-rows: auto auto; gap: var(--space-5);">
+    <!-- 7-Day Forecast -->
+    <article class="forecast card" style="padding: var(--space-4);">
+    <h3 class="text-strong" style="margin: 0 0 var(--space-4) 0;">7-Day Forecast</h3>
+
+    <div class="forecast__grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-4);">
+      {% for day_forecast in forecast_data %}
+        <div class="forecast__item card" style="padding: var(--space-3); text-align: center;">
+          <div class="forecast__day text-muted">{{ day_forecast.day }}</div>
+
+          <!-- Weather icon -->
+          <div class="forecast__icon" style="font-size: 24px; margin: 8px 0;">{{ day_forecast.icon }}</div>
+
+          <!-- Temperature -->
+          <div class="forecast__temps">
+            {% if day_forecast.temp != '--' %}
+              <div class="forecast__temp text-strong">{{ day_forecast.temp }}°</div>
+            {% else %}
+              <div class="forecast__temp text-strong">--°</div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+
+    <!-- Highlights -->
+    <article class="highlights card" style="padding: var(--space-4);">
+      <div class="panel__header flex" style="justify-content: space-between; align-items: center;">
+        <h3 class="text-strong" style="margin: 0;">Highlights</h3>
+        <span class="pill">Last 24h</span>
+      </div>
+
+      <div class="highlights__grid" style="margin-top: var(--space-4);">
+        <!-- Max temperature -->
+        <div class="highlight highlight--warm">
+          <div class="highlight__head">
+            <div class="highlight__icon">🌡️</div>
+            <div class="highlight__label">Max Temperature</div>
+          </div>
+          <div class="highlight__value">
+            {{ summary.max_temp|default:"--"|floatformat:1 }}<span class="highlight__unit">°C</span>
+          </div>
+          <div class="highlight__meta">
+            <span>Daily high</span>
+          </div>
+        </div>
+
+        <!-- Min temperature -->
+        <div class="highlight highlight--cool">
+          <div class="highlight__head">
+            <div class="highlight__icon">❄️</div>
+            <div class="highlight__label">Min Temperature</div>
+          </div>
+          <div class="highlight__value">
+            {{ summary.min_temp|default:"--"|floatformat:1 }}<span class="highlight__unit">°C</span>
+          </div>
+          <div class="highlight__meta">
+            <span>Overnight low</span>
+          </div>
+        </div>
+
+        <!-- Avg Humidity (gauge) -->
+        <div class="highlight highlight--gauge highlight--violet">
+          <div class="highlight__head">
+            <div class="highlight__icon">💧</div>
+            <div class="highlight__label">Avg Humidity</div>
+          </div>
+          <div class="highlight__body">
+            <!-- --pct expects 0–100 -->
+            <div class="highlight__gauge" style="--pct: {{ summary.avg_humidity|default:0 }}; --accent:#8b5cf6;">
+              <div class="highlight__gauge-value">{{ summary.avg_humidity|default:"--"|floatformat:0 }}%</div>
+            </div>
+            <div class="highlight__meta">Comfort range ~40–60%</div>
+          </div>
+        </div>
+
+        <!-- Data points (sparkline) -->
+        <div class="highlight highlight--spark highlight--rose">
+          <div class="highlight__head">
+            <div class="highlight__icon">📊</div>
+            <div class="highlight__label">Data Points</div>
+          </div>
+          <div class="highlight__value">{{ summary.data_points|default:"--" }}</div>
+
+          <!-- Static example sparkline (replace path with your data when ready) -->
+          <svg class="highlight__sparkline" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(244,63,94,.35)"/>
+                <stop offset="100%" stop-color="rgba(244,63,94,0)"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,20 L15,18 L30,22 L45,12 L60,14 L75,10 L90,16 L100,12 L100,30 L0,30 Z"></path>
+          </svg>
+
+          <div class="highlight__meta">Last fetch window</div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+{% endblock %}

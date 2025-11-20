@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="420" viewBox="0 0 1200 420" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sky gradient -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#62B5F9" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.20"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#sky)"/>
+  <!-- Sun -->
+  <circle cx="980" cy="110" r="52" fill="#FFC857" opacity="0.85"/>
+  <circle cx="980" cy="110" r="72" fill="#FFC857" opacity="0.18"/>
+  <!-- Cloud layers -->
+  <g opacity="0.85" fill="#FFFFFF">
+    <ellipse cx="160" cy="120" rx="110" ry="48"/>
+    <ellipse cx="240" cy="120" rx="90" ry="38"/>
+    <ellipse cx="220" cy="145" rx="120" ry="42" opacity="0.85"/>
+  </g>
+  <g opacity="0.85" fill="#FFFFFF">
+    <ellipse cx="720" cy="160" rx="140" ry="52"/>
+    <ellipse cx="820" cy="160" rx="100" ry="40"/>
+    <ellipse cx="780" cy="185" rx="140" ry="46" opacity="0.85"/>
+  </g>
+  <!-- Horizon hills -->
+  <path d="M0,320 C220,260 380,360 540,330 C760,290 880,340 1200,300 L1200,420 L0,420 Z" fill="#3ECF8E" opacity="0.12"/>
+  <path d="M0,340 C180,300 410,370 600,350 C840,325 940,360 1200,340 L1200,420 L0,420 Z" fill="#3B82F6" opacity="0.10"/>
+</svg>
